@@ -79,3 +79,14 @@ test("pôvodné odkazy zobrazia meno Justyna v oboch rolách", async () => {
   assert.deepEqual(await unseal(asGiver), { giver: "Justyna", recipient: "Lenka" });
   assert.deepEqual(await unseal(asRecipient), { giver: "Lukáš", recipient: "Justyna" });
 });
+
+test("obnovenie staršej sady zachová presné fragmenty pri všetkých ôsmich menách", async () => {
+  const { readInvitations } = await import("../src/storage.ts");
+  const entries = await createInvitations();
+  const original = entries.map(({ giver, fragment }) => ({
+    giver: giver === "Justyna" ? "Justína" : giver,
+    fragment,
+  }));
+  assert.deepEqual(readInvitations(JSON.stringify(original)), entries);
+  assert.throws(() => readInvitations("[]"));
+});

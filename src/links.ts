@@ -40,7 +40,7 @@ export async function seal(assignment: Assignment): Promise<Invitation> {
   };
 }
 
-function participantFromLink(value: unknown): Participant {
+export function participantFromLink(value: unknown): Participant {
   // Invitations sent before the spelling correction contain the former name.
   const name = value === "Justína" ? "Justyna" : value;
   const participant = participants.find((member) => member === name);

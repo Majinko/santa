@@ -15,7 +15,7 @@ Otvor lokálnu adresu vypísanú nástrojom Vite. Web Crypto funguje na localhos
 
 ## Po rozoslaní odkazov
 
-Hlavná stránka zobrazuje účastníkov a stav **Odkazy rozoslané**. Žrebovanie je uzavreté. Účastník otvorí osobný odkaz zo svojej správy a klikne na **Rozbaliť darček**. Po animácii sa zobrazí pôvodne vyžrebované meno.
+Hlavná stránka zobrazuje účastníkov a stav **Odkazy rozoslané**. V pôvodnom profile prehliadača môže organizátor pri každom mene znova použiť **Kopírovať odkaz**. Stránka číta pôvodnú sadu z miestneho úložiska danej domény. Žrebovanie je uzavreté. Účastník otvorí osobný odkaz zo svojej správy a klikne na **Rozbaliť darček**. Po animácii sa zobrazí pôvodne vyžrebované meno.
 
 ## Pravidlá a ochrana výsledkov
 

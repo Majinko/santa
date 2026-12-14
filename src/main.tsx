@@ -7,6 +7,8 @@ import { createRoot } from "react-dom/client";
 import {
   Bell,
   CandyCane,
+  Check,
+  Copy,
   Gift,
   LockKeyhole,
   MoonStar,
@@ -17,7 +19,8 @@ import {
   UserRound,
 } from "lucide-react";
 import { participants, type Assignment } from "./draw";
-import { unseal } from "./links";
+import { unseal, type Invitation } from "./links";
+import { readInvitations, storageKey } from "./storage";
 import "./style.css";
 
 const emblems = [
@@ -27,12 +30,65 @@ const emblems = [
   Gift,
   Bell,
   CandyCane,
+  Check,
+  Copy,
   Sparkles,
   MoonStar,
 ];
 const tones = ["sage", "ice", "gold", "rose", "gold", "sage", "rose", "ice"];
 
+function savedDraw() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    return { entries: raw === null ? [] : readInvitations(raw), error: "" };
+  } catch {
+    return { entries: [], error: "Uložené odkazy sa v tomto prehliadači nepodarilo načítať." };
+  }
+}
+
+function CopyLink({ entry }: { entry: Invitation }) {
+  const [status, setStatus] = useState<"ready" | "copied" | "manual">("ready");
+  const url = location.origin + location.pathname + entry.fragment;
+  useEffect(() => {
+    if (status !== "copied") return;
+    const timer = setTimeout(() => setStatus("ready"), 2400);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+    }
+  }
+
+  return (
+    <div className="ml-auto min-w-0 text-right">
+      <button className="copy" aria-label={`Kopírovať odkaz – ${entry.giver}`} onClick={copy}>
+        {status === "copied" ? <Check size={15} /> : <Copy size={15} />}
+        <span aria-live="polite">{status === "copied" ? "Skopírované" : "Kopírovať odkaz"}</span>
+      </button>
+      {status === "manual" && (
+        <label className="mt-2 block text-xs">Skopíruj odkaz ručne
+          <input className="mt-1 block w-full" readOnly autoFocus value={url}
+            onFocus={(event) => event.currentTarget.select()} />
+        </label>
+      )}
+    </div>
+  );
+}
+
 function Home() {
+  const [{ entries, error }, setSaved] = useState(savedDraw);
+  useEffect(() => {
+    function sync(event: StorageEvent) {
+      if (event.key === storageKey || event.key === null) setSaved(savedDraw());
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
   return (
     <>
       <section className="hero">
@@ -60,6 +116,12 @@ function Home() {
             Odkazy rozoslané
           </span>
         </div>
+        {error && <p role="alert" className="error">{error}</p>}
+        <p className="section-note">
+          {entries.length
+            ? "Pôvodný odkaz môžeš znova skopírovať a súkromne poslať."
+            : "Na opätovné kopírovanie otvor stránku v prehliadači, v ktorom prebehlo žrebovanie."}
+        </p>
         <ul className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
           {participants.map((name, i) => {
             const Icon = emblems[i];
@@ -69,6 +131,7 @@ function Home() {
                   <Icon size={22} strokeWidth={1.6} />
                 </span>
                 <span className="person-name">{name}</span>
+                {entries[i] && <CopyLink key={entries[i].fragment} entry={entries[i]} />}
               </li>
             );
           })}
