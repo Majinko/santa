@@ -187,7 +187,7 @@ function Recipient({ fragment }: { fragment: string }) {
       <h1>
         {phase === "open" && result
           ? `Krásne Vianoce, ${result.giver}!`
-          : result ? result.giver + ", máš tu darček" : "Vianočný darček"}
+          : result ? `${result.giver}, koho tento rok obdaruješ?` : "Vianočný darček"}
       </h1>
       <p>
         {phase === "open"
