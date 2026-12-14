@@ -472,7 +472,56 @@ dialog input {
   line-height: 1.2;
 }
 .open .reveal {
+  width: min(320px, 85%);
+  padding: 31px 14px 22px;
+  border: 1px solid #d6bd8b;
+  border-radius: 6px;
+  outline: 1px solid #be9e64;
+  outline-offset: -7px;
+  color: #254833;
+  background: linear-gradient(120deg, #f8efdb, #ead7ae);
+  box-shadow: 0 15px 32px #07180f66;
   animation: appear 0.5s ease-out;
+}
+.wish-seal {
+  position: absolute;
+  top: -17px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 3px double #c78073;
+  border-radius: 48% 52% 47% 50%;
+  background: #893e3b;
+  color: #fae3b6;
+  box-shadow: 0 2px 4px #4e291c44;
+}
+.open .reveal::before,
+.open .reveal::after {
+  content: "✦";
+  position: absolute;
+  top: 0;
+  left: 3%;
+  color: #f5d490;
+  font-size: 22px;
+  opacity: 0;
+  animation: wish-star 1.6s ease-out 0.2s;
+}
+.open .reveal::after {
+  left: auto;
+  right: 4%;
+  font-size: 16px;
+  animation-delay: 0.45s;
+}
+@keyframes wish-star {
+  0% { opacity: 0; transform: translateY(0) scale(.5); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-42px) scale(1.15); }
+}
+.wish-note {
+  max-width: 46ch;
+  margin-inline: auto;
+  text-wrap: pretty;
 }
 @keyframes appear {
   from {

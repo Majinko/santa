@@ -297,10 +297,14 @@ function Recipient({ fragment }: { fragment: string }) {
         <Sparkles size={15} />
         Tvoj Secret Santa 2026
       </div>
-      <h1>{result ? result.giver + ", máš tu darček" : "Vianočný darček"}</h1>
+      <h1>
+        {phase === "open" && result
+          ? `Krásne Vianoce, ${result.giver}!`
+          : result ? result.giver + ", máš tu darček" : "Vianočný darček"}
+      </h1>
       <p>
         {phase === "open"
-          ? "Tento rok obdaruješ osobu s menom"
+          ? "Pod stromčekom nájde darček od teba…"
           : "Každý z nás pripraví jeden darček a jeden dostane. Rozbaľ ten na obrazovke potajme a zistíš, pre koho budeš tento rok tajným Santom."}
       </p>
       <div className="gift-stage">
@@ -319,7 +323,7 @@ function Recipient({ fragment }: { fragment: string }) {
         <div className="reveal" aria-live="polite">
           {phase === "open" && (
             <>
-              <Star size={23} />
+              <span className="wish-seal" aria-hidden="true"><Star size={16} /></span>
               <strong>{result?.recipient}</strong>
             </>
           )}
@@ -337,7 +341,11 @@ function Recipient({ fragment }: { fragment: string }) {
       )}
       {phase === "open" && (
         <div>
-          <p>Vyber niečo, čo tejto osobe urobí radosť, a darček zabaľ.</p>
+          <p className="wish-note">
+            Spomeň si, čo má tento človek rád. Možno ho najviac poteší drobnosť,
+            ktorej rozumiete len vy dvaja. A kým chystáš prekvapenie,
+            niekto z našej osmičky chystá jedno aj pre teba.
+          </p>
           <p className="secret mt-3">
             <LockKeyhole size={15} className="shrink-0" aria-hidden="true" />
             Nikomu neprezraď, koho obdaruješ. Nech je to prekvapenie!
