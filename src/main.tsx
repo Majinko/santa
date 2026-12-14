@@ -301,7 +301,7 @@ function Recipient({ fragment }: { fragment: string }) {
       <p>
         {phase === "open"
           ? "Tento rok obdaruješ osobu s menom"
-          : "Rozbaľ darček a zisti, koho tento rok obdaruješ."}
+          : "Každý z nás pripraví jeden darček a jeden dostane. Rozbaľ ten na obrazovke potajme a zistíš, pre koho budeš tento rok tajným Santom."}
       </p>
       <div className="gift-stage">
         <button
@@ -336,9 +336,13 @@ function Recipient({ fragment }: { fragment: string }) {
         </button>
       )}
       {phase === "open" && (
-        <p className="secret">
-          <LockKeyhole size={15} /> Toto meno si nechaj pre seba.
-        </p>
+        <div>
+          <p>Vyber niečo, čo tejto osobe urobí radosť, a darček zabaľ.</p>
+          <p className="secret mt-3">
+            <LockKeyhole size={15} className="shrink-0" aria-hidden="true" />
+            Nikomu neprezraď, koho obdaruješ. Nech je to prekvapenie!
+          </p>
+        </div>
       )}
     </section>
   );
