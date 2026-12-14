@@ -1,6 +1,6 @@
 # Secret Santa 2026
 
-Slovenská vianočná aplikácia pre Lukáša, Ľuba, Justínu, Martinu, Kristínu, Daniela, Lenku a Mareka. React, TypeScript, Vite a Tailwind CSS vytvárajú statický web. Žrebovanie aj šifrovanie prebiehajú v prehliadači.
+Slovenská vianočná aplikácia pre Lukáša, Ľuba, Justynu, Martinu, Kristínu, Daniela, Lenku a Mareka. React, TypeScript, Vite a Tailwind CSS vytvárajú statický web. Žrebovanie aj šifrovanie prebiehajú v prehliadači.
 
 ## Miestne spustenie
 
@@ -13,15 +13,9 @@ npm run dev
 
 Otvor lokálnu adresu vypísanú nástrojom Vite. Web Crypto funguje na localhost alebo cez HTTPS.
 
-## Ako rozoslať darčeky
+## Po rozoslaní odkazov
 
-1. Otvor hlavnú adresu nasadenej aplikácie. Pri prvom otvorení sa automaticky pripraví jedno spoločné žrebovanie.
-2. Pri každom mene stlač **Kopírovať odkaz** a pošli celý odkaz súkromne tejto osobe. Organizátor vidí osem mien a ovládanie odkazov. Priradenie sa v tomto prehľade nezobrazuje.
-3. Účastník otvorí svoj odkaz a klikne na zabalený darček alebo na **Rozbaliť darček**. Po animácii sa zobrazí meno osoby, ktorú obdaruje.
-
-Prehliadač organizátora si uchová mená a zašifrované odkazy v miestnom úložisku. Na ďalšie kopírovanie otvor hlavnú adresu v rovnakom prehliadači a profile. V inom profile alebo po vymazaní údajov vznikne nové žrebovanie. Odoslané odkazy fungujú samostatne.
-
-**Nové žrebovanie** vyžaduje potvrdenie a vytvorí novú sadu odkazov. Pôvodné odkazy stále odhalia pôvodné mená. Po opakovanom žrebovaní preto rozpošli všetkých osem nových odkazov.
+Hlavná stránka zobrazuje účastníkov a stav **Odkazy rozoslané**. Žrebovanie je uzavreté. Účastník otvorí osobný odkaz zo svojej správy a klikne na **Rozbaliť darček**. Po animácii sa zobrazí pôvodne vyžrebované meno.
 
 ## Pravidlá a ochrana výsledkov
 
@@ -46,6 +40,6 @@ Testy kontrolujú všetky pravidlá na 1 000 žrebovaniach, samostatné kľúče
 1. Ulož súbory vrátane `package-lock.json` a `vercel.json` do repozitára na GitHube.
 2. Vo Verceli zvoľ **Add New → Project**, pripoj GitHub a importuj repozitár. Pre toto osobné žrebovanie vyber bezplatný plán Hobby.
 3. Nastav koreň projektu na priečinok s `package.json` a verziu Node.js na **24.x**. Konfigurácia vyberie Vite, spustí `npm test && npm run build` a zverejní `dist`. Premenné prostredia ani databázu nepotrebuješ.
-4. Klikni na **Deploy**. Na rozosielanie odkazov používaj hlavnú produkčnú HTTPS adresu projektu. Každý odkaz odkazuje na doménu, na ktorej si ho skopíroval.
+4. Klikni na **Deploy**. Aktualizáciu nasaď na pôvodnú produkčnú doménu, ktorú obsahujú rozoslané odkazy.
 
 Podrobnosti o integrácii sú v [dokumentácii Vite na Verceli](https://vercel.com/docs/frameworks/frontend/vite).

@@ -7,7 +7,7 @@ test("1 000 žrebovaní dodrží všetky pravidlá pre zadaných osem účastní
   const members = [
     "Lukáš",
     "Ľubo",
-    "Justína",
+    "Justyna",
     "Martina",
     "Kristína",
     "Daniel",
@@ -70,4 +70,12 @@ test("neúplný odkaz, zmenený šifrovaný text a cudzí kľúč sa odmietnu", 
   ]) {
     await assert.rejects(() => unseal(invalid));
   }
+});
+
+test("pôvodné odkazy zobrazia meno Justyna v oboch rolách", async () => {
+  // Synthetic invitations generated with the original spelling.
+  const asGiver = "#v1.MKHyhoNeudDJe1I_neTs6lzg0DIQnWw8PZcVNz3Y21w.tjEX68BaR9t64Apw.RCdgUJaxp6QRFrt1ZNwNGInVp15w7NabogBmQbIjrFF0b5DuLDx17T99fe-Qlcmaj8C692Eng0U";
+  const asRecipient = "#v1.e7A94wfO2ybie2_OS065bW-oWMy7-gtkR8r0Eii7RTI.OkT_1Q3Yb90zt1QX.1sgEX8BUgeQZDGuk6H0SyViXiaTIWN4H0AJo4hzA1SZB6iO8fwVLZLdxRjzf0-tfREWWjJgEHwIoEg";
+  assert.deepEqual(await unseal(asGiver), { giver: "Justyna", recipient: "Lenka" });
+  assert.deepEqual(await unseal(asRecipient), { giver: "Lukáš", recipient: "Justyna" });
 });

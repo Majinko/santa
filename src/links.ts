@@ -40,6 +40,14 @@ export async function seal(assignment: Assignment): Promise<Invitation> {
   };
 }
 
+function participantFromLink(value: unknown): Participant {
+  // Invitations sent before the spelling correction contain the former name.
+  const name = value === "Justína" ? "Justyna" : value;
+  const participant = participants.find((member) => member === name);
+  if (!participant) throw new Error("Neplatné žrebovanie.");
+  return participant;
+}
+
 export async function unseal(fragment: string): Promise<Assignment> {
   if (!fragmentPattern.test(fragment)) throw new Error("Neplatný odkaz.");
   const [, raw, nonce, data] = fragment.split(".");
@@ -56,13 +64,10 @@ export async function unseal(fragment: string): Promise<Assignment> {
     decode(data),
   );
   const assignment = JSON.parse(new TextDecoder().decode(bytes));
-  if (
-    !participants.includes(assignment.giver) ||
-    !participants.includes(assignment.recipient) ||
-    !allowed(assignment.giver, assignment.recipient)
-  )
-    throw new Error("Neplatné žrebovanie.");
-  return assignment;
+  const giver = participantFromLink(assignment.giver);
+  const recipient = participantFromLink(assignment.recipient);
+  if (!allowed(giver, recipient)) throw new Error("Neplatné žrebovanie.");
+  return { giver, recipient };
 }
 
 export const createInvitations = () => Promise.all(draw().map(seal));

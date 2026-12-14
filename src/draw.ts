@@ -1,7 +1,7 @@
 export const participants = [
   "Lukáš",
   "Ľubo",
-  "Justína",
+  "Justyna",
   "Martina",
   "Kristína",
   "Daniel",
